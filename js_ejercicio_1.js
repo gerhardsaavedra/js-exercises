@@ -5,9 +5,12 @@ function getRandomNumber() {
 }
 
 function getRandomColor() {
-    const red = getRandomNumber()
-    const green = getRandomNumber()
-    const blue = getRandomNumber()
-    return `rgb(${red}, ${green}, ${blue})`
+    const red = getRandomNumber();
+    const green = getRandomNumber();
+    const blue = getRandomNumber();
+    return `rgb(${red}, ${green}, ${blue})`;
 }
-button.addEventListener("click", () => document.body.style.backgroundColor = getRandomColor());
+
+button.addEventListener("click", () => {
+    document.body.style.backgroundColor = getRandomColor();
+});
