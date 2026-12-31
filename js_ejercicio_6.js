@@ -6,12 +6,12 @@ let seconds = 0;
 let intervalId = null;
 
 startButton.addEventListener("click", () => {
-    if (intervalId != null) {
+    if (intervalId !== null) {
         return;
     }
     intervalId = setInterval(() => {
         seconds = seconds + 1;
-        timeText.textContent = seconds;
+        formatTime();
     }, 1000);
 });
 
@@ -24,5 +24,13 @@ resetButton.addEventListener("click", () => {
     clearInterval(intervalId);
     intervalId = null;
     seconds = 0;
-    timeText.textContent = 0;
+    formatTime();
 });
+
+function formatTime() {
+    const second = seconds % 60;
+    const minute = Math.floor(seconds / 60) % 60;
+    const hour = Math.floor(seconds / 3600);
+    timeText.textContent = `${String(hour).padStart(2, "0")}:${String(minute).padStart(2, "0")}:${String(second).padStart(2, "0")}`;
+}
+formatTime();
