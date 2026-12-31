@@ -16,10 +16,15 @@ function renderTasks() {
 
         checkbox.addEventListener("change", () => {
             task.completed = checkbox.checked;
+            saveTasks();
         });
         li.append(checkbox);
         list.append(li);
     }
+}
+
+function saveTasks() {
+    localStorage.setItem("tasks", JSON.stringify(tasks));
 }
 
 itemButton.addEventListener("click", () => {
@@ -28,11 +33,21 @@ itemButton.addEventListener("click", () => {
         return;
     }
     tasks.push({ title: itemText, completed: false });
+    saveTasks();
     renderTasks();
     itemInput.value = "";
 });
 
 clearButton.addEventListener("click", () => {
     tasks = tasks.filter((task) => !task.completed);
+    saveTasks();
     renderTasks();
 });
+
+const savedTasks = localStorage.getItem("tasks");
+
+if (savedTasks !== null) {
+    tasks = JSON.parse(savedTasks);
+}
+
+renderTasks();                                       
